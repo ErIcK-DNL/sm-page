@@ -32,3 +32,45 @@
     color: var(--color-background);
   }
 }
+
+/* ============================================
+   Efectos de iluminación al pasar el cursor
+   ============================================ */
+
+/* Zonas (tarjetas, bloques) que se encienden al hacer hover */
+.zone {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.zone:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 55%, transparent);
+  box-shadow:
+    0 0 24px color-mix(in srgb, var(--color-primary) 22%, transparent),
+    inset 0 0 24px color-mix(in srgb, var(--color-primary) 6%, transparent);
+}
+
+/* Botones que emiten un brillo al hacer hover */
+.glow-btn {
+  transition:
+    box-shadow 0.25s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.glow-btn:hover {
+  box-shadow: 0 0 22px color-mix(in srgb, var(--color-primary) 45%, transparent);
+}
+
+/* Enlaces de navegación con sutil resplandor */
+.glow-link {
+  transition:
+    color 0.2s ease,
+    text-shadow 0.2s ease;
+}
+
+.glow-link:hover {
+  text-shadow: 0 0 12px color-mix(in srgb, var(--color-primary) 60%, transparent);
+}

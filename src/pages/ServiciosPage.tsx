@@ -22,7 +22,7 @@ export default function ServiciosPage() {
         {services.map((service) => (
           <article
             key={service.id}
-            className="rounded-xl border border-line bg-surface p-6 transition-colors hover:border-primary/50"
+            className="zone rounded-xl border border-line bg-surface p-6"
           >
             <span className="grid h-11 w-11 place-items-center rounded-lg bg-primary/10 text-primary">
               <Icon name={service.icon} className="h-5 w-5" />
@@ -43,7 +43,7 @@ export default function ServiciosPage() {
         </p>
         <Link
           to="/contacto"
-          className="mt-6 inline-block rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-primary-600"
+          className="glow-btn mt-6 inline-block rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-background hover:bg-primary-600"
         >
           Solicitar asesoría
         </Link>

@@ -16,7 +16,7 @@ export default function Header() {
   const closeMenu = () => setMenuOpen(false)
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+    `glow-link rounded-lg px-3 py-2 text-sm font-medium ${
       isActive
         ? 'bg-surface-2 text-primary'
         : 'text-slate-300 hover:bg-surface hover:text-white'
@@ -48,7 +48,7 @@ export default function Header() {
             href={whatsappLink('Hola, me gustaría recibir información sobre sus equipos.')}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-background transition-colors hover:bg-primary-600"
+            className="glow-btn ml-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-background hover:bg-primary-600"
           >
             WhatsApp
           </a>
@@ -83,7 +83,7 @@ export default function Header() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeMenu}
-            className="mt-1 rounded-lg bg-primary px-4 py-2 text-center text-sm font-semibold text-background"
+            className="glow-btn mt-1 rounded-lg bg-primary px-4 py-2 text-center text-sm font-semibold text-background"
           >
             WhatsApp
           </a>

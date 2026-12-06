@@ -54,7 +54,7 @@ export default function ContactoPage() {
         <div className="space-y-4">
           {contactItems.map((item) => {
             const content = (
-              <div className="flex items-start gap-4 rounded-xl border border-line bg-surface p-5">
+              <div className="zone flex items-start gap-4 rounded-xl border border-line bg-surface p-5">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
                   <Icon name={item.icon} className="h-5 w-5" />
                 </span>
@@ -68,7 +68,7 @@ export default function ContactoPage() {
               <a
                 key={item.label}
                 href={item.href}
-                className="block transition-colors hover:border-primary/50"
+                className="block"
               >
                 {content}
               </a>
@@ -81,7 +81,7 @@ export default function ContactoPage() {
             href={whatsappLink('Hola, me gustaría recibir información.')}
             target="_blank"
             rel="noopener noreferrer"
-            className="block rounded-lg bg-primary px-6 py-3 text-center text-sm font-semibold text-background transition-colors hover:bg-primary-600"
+            className="glow-btn block rounded-lg bg-primary px-6 py-3 text-center text-sm font-semibold text-background hover:bg-primary-600"
           >
             Escribir por WhatsApp
           </a>
@@ -90,7 +90,7 @@ export default function ContactoPage() {
         {/* ===== Formulario ===== */}
         <form
           onSubmit={handleSubmit}
-          className="rounded-xl border border-line bg-surface p-6 sm:p-8"
+          className="zone rounded-xl border border-line bg-surface p-6 sm:p-8"
         >
           <h2 className="text-lg font-semibold text-white">Envíanos un mensaje</h2>
           <p className="mt-1 text-sm text-slate-400">
@@ -137,7 +137,7 @@ export default function ContactoPage() {
 
           <button
             type="submit"
-            className="mt-6 w-full rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-primary-600"
+            className="glow-btn mt-6 w-full rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-background hover:bg-primary-600"
           >
             Enviar mensaje
           </button>

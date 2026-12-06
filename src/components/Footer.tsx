@@ -47,7 +47,7 @@ export default function Footer() {
               <li key={link.to}>
                 <Link
                   to={link.to}
-                  className="text-sm text-slate-400 transition-colors hover:text-primary"
+                  className="glow-link text-sm text-slate-400 hover:text-primary"
                 >
                   {link.label}
                 </Link>

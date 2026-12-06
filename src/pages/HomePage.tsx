@@ -47,7 +47,7 @@ export default function HomePage() {
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               to="/servicios"
-              className="rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-primary-600 sm:text-base"
+              className="glow-btn rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-background hover:bg-primary-600 sm:text-base"
             >
               Ver servicios
             </Link>
@@ -55,7 +55,7 @@ export default function HomePage() {
               href={whatsappLink('Hola, me gustaría recibir una cotización.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg border border-line bg-surface px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-primary hover:text-primary sm:text-base"
+              className="glow-btn rounded-lg border border-line bg-surface px-6 py-3 text-sm font-semibold text-white hover:border-primary hover:text-primary sm:text-base"
             >
               Cotizar por WhatsApp
             </a>
@@ -69,7 +69,7 @@ export default function HomePage() {
           {highlights.map((service) => (
             <div
               key={service.id}
-              className="rounded-xl border border-line bg-surface p-5 transition-colors hover:border-primary/50"
+              className="zone rounded-xl border border-line bg-surface p-5"
             >
               <Icon name={service.icon} className="h-6 w-6 text-primary" />
               <h2 className="mt-4 text-base font-semibold text-white">{service.title}</h2>
@@ -92,7 +92,7 @@ export default function HomePage() {
           </div>
           <Link
             to="/contacto"
-            className="rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-primary-600 sm:text-base"
+            className="glow-btn rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-background hover:bg-primary-600 sm:text-base"
           >
             Contactar ahora
           </Link>

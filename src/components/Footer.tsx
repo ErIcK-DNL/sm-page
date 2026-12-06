@@ -1,0 +1,70 @@
+import { Link } from 'react-router-dom'
+import { contact } from '../data/contact'
+import { Icon, type IconName } from './Icon'
+
+const navLinks = [
+  { to: '/', label: 'Inicio' },
+  { to: '/servicios', label: 'Servicios' },
+  { to: '/contacto', label: 'Contacto' },
+]
+
+function ContactRow({ icon, children }: { icon: IconName; children: React.ReactNode }) {
+  return (
+    <li className="flex items-start gap-3 text-sm text-slate-400">
+      <Icon name={icon} className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+      <span>{children}</span>
+    </li>
+  )
+}
+
+export default function Footer() {
+  return (
+    <footer className="border-t border-line bg-surface">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-sm font-black text-background">
+              SM
+            </span>
+            <span className="text-sm font-semibold text-white">
+              SM <span className="text-primary">Telecomunicaciones</span>
+            </span>
+          </div>
+          <p className="mt-4 max-w-xs text-sm text-slate-400">
+            Equipos de tecnología y sistemas de seguridad: cámaras, alarmas, control de acceso y más.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-white">Navegación</h3>
+          <ul className="mt-4 space-y-2">
+            {navLinks.map((link) => (
+              <li key={link.to}>
+                <Link
+                  to={link.to}
+                  className="text-sm text-slate-400 transition-colors hover:text-primary"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-white">Contacto</h3>
+          <ul className="mt-4 space-y-3">
+            <ContactRow icon="phone">{contact.phone}</ContactRow>
+            <ContactRow icon="mail">{contact.email}</ContactRow>
+            <ContactRow icon="pin">{contact.address}</ContactRow>
+            <ContactRow icon="clock">{contact.hours}</ContactRow>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-line py-4 text-center text-xs text-slate-500">
+        © {new Date().getFullYear()} {contact.name}. Todos los derechos reservados.
+      </div>
+    </footer>
+  )
+}

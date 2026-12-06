@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { whatsappLink } from '../data/contact'
+import logo from '../assets/logo-512.png'
 
 const navLinks = [
   { to: '/', label: 'Inicio' },
@@ -24,10 +25,14 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-background/80 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link to="/" onClick={closeMenu} className="flex items-center gap-2">
-          <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-sm font-black text-background">
-            SM
-          </span>
+        <Link to="/" onClick={closeMenu} className="flex items-center gap-2.5">
+          <img
+            src={logo}
+            alt="Logo SM Telecomunicaciones"
+            className="h-10 w-10 object-contain"
+            width={40}
+            height={40}
+          />
           <span className="text-sm font-semibold leading-tight text-white sm:text-base">
             SM <span className="text-primary">Telecomunicaciones</span>
           </span>

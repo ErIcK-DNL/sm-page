@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { contact } from '../data/contact'
 import { Icon, type IconName } from './Icon'
+import logo from '../assets/logo-512.png'
 
 const navLinks = [
   { to: '/', label: 'Inicio' },
@@ -22,10 +23,14 @@ export default function Footer() {
     <footer className="border-t border-line bg-surface">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-sm font-black text-background">
-              SM
-            </span>
+          <div className="flex items-center gap-2.5">
+            <img
+              src={logo}
+              alt="Logo SM Telecomunicaciones"
+              className="h-10 w-10 object-contain"
+              width={40}
+              height={40}
+            />
             <span className="text-sm font-semibold text-white">
               SM <span className="text-primary">Telecomunicaciones</span>
             </span>

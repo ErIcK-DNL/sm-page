@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { whatsappLink } from '../data/contact'
 import { services } from '../data/services'
 import { Icon } from '../components/Icon'
+import logo from '../assets/logo-512.png'
 
 const highlights = services.slice(0, 4)
 
@@ -20,8 +21,16 @@ export default function HomePage() {
           className="pointer-events-none absolute top-40 -right-40 h-[320px] w-[320px] rounded-full bg-primary/5 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-24 text-center sm:px-6 sm:pt-32">
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-primary">
+        <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-20 text-center sm:px-6 sm:pt-28">
+          <img
+            src={logo}
+            alt="Logo SM Telecomunicaciones"
+            className="mx-auto h-28 w-28 object-contain sm:h-36 sm:w-36"
+            width={144}
+            height={144}
+          />
+
+          <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-primary">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" />
             Equipos de seguridad y tecnología
           </span>

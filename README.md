@@ -1,75 +1,121 @@
-# React + TypeScript + Vite
+# SM Telecomunicaciones — Sitio Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sitio web multipágina para **SM Telecomunicaciones**, negocio de equipos tecnológicos y de
+seguridad (cámaras CCTV, alarmas, control de acceso, monitoreo y más).
 
-Currently, two official plugins are available:
+## Stack tecnológico
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Tecnología | Versión | Uso |
+| --- | --- | --- |
+| React | 19 | Interfaz de usuario |
+| TypeScript | 6 | Tipado estático |
+| Vite | 8 | Build y servidor de desarrollo |
+| Tailwind CSS | 4 | Estilos (utility-first, tema personalizado con `@theme`) |
+| React Router | 7 | Navegación multipágina |
 
-## React Compiler
+## Requisitos
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js 18 o superior
+- npm
 
-## Expanding the ESLint configuration
+## Puesta en marcha
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install      # instalar dependencias
+npm run dev      # servidor de desarrollo (http://localhost:5173)
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Scripts disponibles
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Comando | Descripción |
+| --- | --- |
+| `npm run dev` | Levanta el servidor de desarrollo con HMR |
+| `npm run build` | Compila TypeScript y genera el build de producción en `dist/` |
+| `npm run preview` | Vista previa del build de producción |
+| `npm run lint` | Ejecuta ESLint sobre el proyecto |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Estructura del proyecto
 
 ```
+src/
+├── App.tsx                    # Router: define las rutas del sitio
+├── main.tsx                   # Punto de entrada de React
+├── index.css                  # Tema oscuro (tokens de color con @theme de Tailwind v4)
+│
+├── layouts/
+│   └── RootLayout.tsx         # Estructura base: Header + página + Footer
+│
+├── components/                # Componentes reutilizables
+│   ├── Header.tsx             # Navegación sticky con menú móvil y botón WhatsApp
+│   ├── Footer.tsx             # Info del negocio, navegación y contacto
+│   └── Icon.tsx               # Iconos SVG en línea (uso: <Icon name="camera" />)
+│
+├── pages/                     # Una página por ruta
+│   ├── HomePage.tsx           # /            → Hero + destacados + llamada a la acción
+│   ├── ServiciosPage.tsx      # /servicios   → Catálogo de servicios
+│   └── ContactoPage.tsx       # /contacto    → Datos de contacto + formulario
+│
+├── data/                      # Contenido separado de la interfaz
+│   ├── contact.ts             # Teléfono, correo, dirección, horario, enlace WhatsApp
+│   └── services.ts            # Lista de servicios (agregar o quitar fácilmente)
+│
+└── assets/                    # Imágenes usadas en los componentes (logo, etc.)
+```
+
+## Rutas
+
+| Ruta | Página | Descripción |
+| --- | --- | --- |
+| `/` | `HomePage` | Portada con presentación del negocio |
+| `/servicios` | `ServiciosPage` | Catálogo de servicios |
+| `/contacto` | `ContactoPage` | Formulario y datos de contacto |
+| cualquier otra | redirección a `/` | |
+
+## Cómo personalizar el sitio
+
+- **Datos de contacto**: editar `src/data/contact.ts` (teléfono, WhatsApp, correo, dirección,
+  horario). Todo el sitio lee de este archivo.
+- **Servicios**: editar `src/data/services.ts` para agregar, quitar o renombrar servicios.
+- **Colores / tema**: editar el bloque `@theme` en `src/index.css`
+  (`--color-primary`, `--color-surface`, `--color-line`, etc.).
+- **Logo**: colocarlo en `src/assets/` e importarlo en `Header.tsx` y `Footer.tsx`
+  (ver sección siguiente).
+
+## Logo
+
+1. Colocar el archivo en `src/assets/` (recomendado: `.svg`, o `.png` con fondo transparente).
+2. Importarlo en el componente:
+
+   ```tsx
+   import logo from '../assets/logo.png'
+   ```
+
+3. Usarlo donde se necesite:
+
+   ```tsx
+   <img src={logo} alt="SM Telecomunicaciones" className="h-9 w-auto" />
+   ```
+
+Para el **favicon** (el ícono de la pestaña del navegador), colocar el archivo en `public/`
+y referenciarlo en `index.html`:
+
+```html
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+```
+
+## Formulario de contacto
+
+El formulario de `/contacto` **no necesita backend**: al enviarlo abre WhatsApp con el mensaje
+pre-armado, usando los datos de `src/data/contact.ts`. Para conectarlo a un servicio real
+(Formspree, correo propio, etc.), modificar `handleSubmit` en `src/pages/ContactoPage.tsx`.
+
+## Convención de commits
+
+Se usan mensajes convencionales (tipo [Conventional Commits](https://www.conventionalcommits.org/)):
+
+- `feat:` → nueva funcionalidad o página
+- `fix:` → corrección
+- `docs:` → documentación (README, comentarios)
+- `style:` → cambios de estilo sin afectar la lógica
+- `refactor:` → reestructuración sin cambiar comportamiento
+- `chore:` → tareas de mantenimiento (dependencias, configuración)

@@ -23,12 +23,6 @@ export default function Gallery() {
             Trabajos recientes
           </h2>
         </div>
-        <span
-          aria-hidden="true"
-          className="text-xs tracking-[0.35em] text-slate-600"
-        >
-          作品 · GALLERY
-        </span>
       </header>
 
       {/* Rejilla uniforme */}
@@ -52,13 +46,16 @@ export default function Gallery() {
               {String(index + 1).padStart(2, '0')}
             </span>
 
-            {/* Título: visible siempre en móvil, al hacer hover en desktop */}
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4 opacity-100 transition-all duration-500 md:translate-y-3 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
+            {/* Información: visible siempre en móvil, al hacer hover en desktop */}
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-4 opacity-100 transition-all duration-500 md:translate-y-3 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
               <span className="block text-[11px] font-medium uppercase tracking-widest text-primary">
                 {project.category}
               </span>
               <span className="mt-1 block text-sm font-semibold text-white sm:text-base">
                 {project.title}
+              </span>
+              <span className="mt-1.5 block text-xs leading-relaxed text-slate-300 line-clamp-2 sm:text-sm">
+                {project.description}
               </span>
             </figcaption>
           </figure>

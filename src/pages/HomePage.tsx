@@ -3,10 +3,10 @@ import { whatsappLink } from '../data/contact'
 import { services } from '../data/services'
 import { Icon } from '../components/Icon'
 import Gallery from '../components/Gallery'
+import Faq from '../components/Faq'
+import BrandCarousel from '../components/BrandCarousel'
 import logo from '../assets/logo-512.png'
 import heroVideo from '../assets/hero-video.mp4'
-
-const highlights = services.slice(0, 4)
 
 export default function HomePage() {
   return (
@@ -45,8 +45,9 @@ export default function HomePage() {
               </h1>
 
               <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-slate-400 md:mx-0">
-                Instalamos y damos mantenimiento a sistemas de seguridad para tu hogar o negocio:
-                cámaras CCTV, alarmas, control de acceso y monitoreo remoto.
+                Instalamos y damos mantenimiento a sistemas de seguridad para tu
+                hogar o negocio: cámaras CCTV, alarmas, control de acceso y
+                monitoreo remoto.
               </p>
 
               <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
@@ -86,32 +87,93 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ===== Marcas ===== */}
+      <BrandCarousel />
+
       {/* ===== Galería de proyectos ===== */}
       <Gallery />
 
-      {/* ===== Destacados ===== */}
-      <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {highlights.map((service) => (
-            <div
-              key={service.id}
-              className="zone rounded-xl border border-line bg-surface p-5"
-            >
-              <Icon name={service.icon} className="h-6 w-6 text-primary" />
-              <h2 className="mt-4 text-base font-semibold text-white">{service.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                {service.description}
+      {/* ===== Servicios ===== */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <header className="mb-10">
+          <div className="flex items-center gap-3">
+            <span className="text-sm font-semibold text-primary">02</span>
+            <span className="h-px w-10 bg-primary/50" />
+            <span className="text-sm font-medium uppercase tracking-widest text-slate-500">
+              Servicios
+            </span>
+          </div>
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                Todo tu sistema de seguridad
+              </h2>
+              <p className="mt-3 max-w-2xl text-slate-400">
+                Diseño, instalación y mantenimiento de equipos de seguridad y
+                redes, con soporte posterior.
               </p>
             </div>
+            <Link
+              to="/servicios"
+              className="glow-link text-sm font-semibold text-primary"
+            >
+              Ver todos los servicios →
+            </Link>
+          </div>
+        </header>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((service) => (
+            <Link
+              key={service.id}
+              to="/servicios"
+              className="group overflow-hidden rounded-xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-black/40"
+            >
+              {/* Imagen */}
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover saturate-[0.85] transition-all duration-500 group-hover:scale-105 group-hover:saturate-100"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-surface/90 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-4 grid h-10 w-10 place-items-center rounded-lg border border-line bg-background/90 text-primary backdrop-blur">
+                  <Icon name={service.icon} className="h-5 w-5" />
+                </span>
+              </div>
+
+              {/* Contenido */}
+              <div className="px-5 pb-5 pt-4">
+                <h3 className="font-semibold text-white">{service.title}</h3>
+                <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-400">
+                  {service.description}
+                </p>
+              </div>
+            </Link>
           ))}
         </div>
       </section>
 
+      {/* ===== Preguntas frecuentes ===== */}
+      <div className="border-t border-line bg-surface/30">
+        <Faq />
+      </div>
+
       {/* ===== CTA final ===== */}
-      <section className="border-y border-line bg-surface">
+      <section className="border-t border-line bg-surface">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 py-14 sm:px-6 md:flex-row">
           <div className="text-center md:text-left">
-            <h2 className="text-2xl font-bold text-white">¿Necesitas una cotización?</h2>
+            <div className="flex items-center justify-center gap-3 md:justify-start">
+              <span className="text-sm font-semibold text-primary">04</span>
+              <span className="h-px w-10 bg-primary/50" />
+              <span className="text-sm font-medium uppercase tracking-widest text-slate-500">
+                Contacto
+              </span>
+            </div>
+            <h2 className="mt-4 text-2xl font-bold text-white">
+              ¿Necesitas una cotización?
+            </h2>
             <p className="mt-2 text-slate-400">
               Cuéntanos qué necesitas y te respondemos lo antes posible.
             </p>

@@ -90,3 +90,27 @@
 .glow-link:hover {
   text-shadow: 0 0 12px color-mix(in srgb, var(--color-primary) 60%, transparent);
 }
+
+/* Cinta horizontal infinita (marquee) para el carrusel de marcas */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}

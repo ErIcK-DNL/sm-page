@@ -11,7 +11,7 @@ const contactItems = [
 ]
 
 const inputClass =
-  'w-full rounded-lg border border-line bg-background px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary'
+  'w-full rounded-lg border border-line bg-background px-4 py-2.5 text-sm text-ink placeholder:text-faint focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary'
 
 export default function ContactoPage() {
   const [sent, setSent] = useState(false)
@@ -40,10 +40,10 @@ export default function ContactoPage() {
       {/* Encabezado de página */}
       <header className="max-w-2xl">
         <span className="text-sm font-medium uppercase tracking-wide text-primary">Contacto</span>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
           Hablemos de tu proyecto
         </h1>
-        <p className="mt-4 text-slate-400">
+        <p className="mt-4 text-muted">
           Cuéntanos qué necesitas y te responderemos a la brevedad. También puedes escribirnos
           directamente por WhatsApp.
         </p>
@@ -59,8 +59,8 @@ export default function ContactoPage() {
                   <Icon name={item.icon} className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="text-sm font-medium text-white">{item.label}</p>
-                  <p className="mt-0.5 text-sm text-slate-400">{item.value}</p>
+                  <p className="text-sm font-medium text-ink">{item.label}</p>
+                  <p className="mt-0.5 text-sm text-muted">{item.value}</p>
                 </div>
               </div>
             )
@@ -92,14 +92,14 @@ export default function ContactoPage() {
           onSubmit={handleSubmit}
           className="zone rounded-xl border border-line bg-surface p-6 sm:p-8"
         >
-          <h2 className="text-lg font-semibold text-white">Envíanos un mensaje</h2>
-          <p className="mt-1 text-sm text-slate-400">
+          <h2 className="text-lg font-semibold text-ink">Envíanos un mensaje</h2>
+          <p className="mt-1 text-sm text-muted">
             Se abrirá WhatsApp con tu mensaje listo para enviar.
           </p>
 
           <div className="mt-6 space-y-4">
             <div>
-              <label htmlFor="nombre" className="mb-1.5 block text-sm font-medium text-slate-300">
+              <label htmlFor="nombre" className="mb-1.5 block text-sm font-medium text-body">
                 Nombre *
               </label>
               <input id="nombre" name="nombre" type="text" required className={inputClass} placeholder="Tu nombre" />
@@ -107,13 +107,13 @@ export default function ContactoPage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="telefono" className="mb-1.5 block text-sm font-medium text-slate-300">
+                <label htmlFor="telefono" className="mb-1.5 block text-sm font-medium text-body">
                   Teléfono *
                 </label>
                 <input id="telefono" name="telefono" type="tel" required className={inputClass} placeholder="Tu teléfono" />
               </div>
               <div>
-                <label htmlFor="correo" className="mb-1.5 block text-sm font-medium text-slate-300">
+                <label htmlFor="correo" className="mb-1.5 block text-sm font-medium text-body">
                   Correo
                 </label>
                 <input id="correo" name="correo" type="email" className={inputClass} placeholder="tu@correo.com" />
@@ -121,7 +121,7 @@ export default function ContactoPage() {
             </div>
 
             <div>
-              <label htmlFor="mensaje" className="mb-1.5 block text-sm font-medium text-slate-300">
+              <label htmlFor="mensaje" className="mb-1.5 block text-sm font-medium text-body">
                 Mensaje *
               </label>
               <textarea

@@ -15,11 +15,11 @@ export default function Faq() {
         <div className="flex items-center justify-center gap-3">
           <span className="text-sm font-semibold text-primary">03</span>
           <span className="h-px w-10 bg-primary/50" />
-          <span className="text-sm font-medium uppercase tracking-widest text-slate-500">
+          <span className="text-sm font-medium uppercase tracking-widest text-faint">
             Preguntas frecuentes
           </span>
         </div>
-        <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        <h2 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
           Lo que más nos preguntan
         </h2>
       </header>
@@ -39,7 +39,7 @@ export default function Faq() {
                 aria-expanded={isOpen}
                 className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
               >
-                <span className="text-sm font-semibold text-white sm:text-base">
+                <span className="text-sm font-semibold text-ink sm:text-base">
                   {faq.question}
                 </span>
                 <span
@@ -61,7 +61,7 @@ export default function Faq() {
                 ].join(' ')}
               >
                 <div className="overflow-hidden">
-                  <p className="px-5 pb-5 text-sm leading-relaxed text-slate-400">
+                  <p className="px-5 pb-5 text-sm leading-relaxed text-muted">
                     {faq.answer}
                   </p>
                 </div>
@@ -71,7 +71,7 @@ export default function Faq() {
         })}
       </div>
 
-      <p className="mt-8 text-center text-sm text-slate-500">
+      <p className="mt-8 text-center text-sm text-faint">
         ¿No está tu pregunta?{' '}
         <a
           href="#contacto"

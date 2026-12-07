@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { whatsappLink } from '../data/contact'
+import ThemeToggle from './ThemeToggle'
 import logo from '../assets/logo-512.png'
 
 const navLinks = [
   { to: '/', label: 'Inicio' },
   { to: '/servicios', label: 'Servicios' },
+  { to: '/catalogo', label: 'Catálogo' },
   { to: '/contacto', label: 'Contacto' },
 ]
 
@@ -19,7 +21,7 @@ export default function Header() {
     `glow-link rounded-lg px-3 py-2 text-sm font-medium ${
       isActive
         ? 'bg-surface-2 text-primary'
-        : 'text-slate-300 hover:bg-surface hover:text-white'
+        : 'text-body hover:bg-surface hover:text-ink'
     }`
 
   return (
@@ -33,42 +35,46 @@ export default function Header() {
             width={40}
             height={40}
           />
-          <span className="text-sm font-semibold leading-tight text-white sm:text-base">
+          <span className="text-sm font-semibold leading-tight text-ink sm:text-base">
             SM <span className="text-primary">Telecomunicaciones</span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
-          {navLinks.map((link) => (
-            <NavLink key={link.to} to={link.to} className={linkClass}>
-              {link.label}
-            </NavLink>
-          ))}
-          <a
-            href={whatsappLink('Hola, me gustaría recibir información sobre sus equipos.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glow-btn ml-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-background hover:bg-primary-600"
-          >
-            WhatsApp
-          </a>
-        </nav>
+        <div className="flex items-center gap-2">
+          <nav className="hidden items-center gap-1 md:flex">
+            {navLinks.map((link) => (
+              <NavLink key={link.to} to={link.to} className={linkClass}>
+                {link.label}
+              </NavLink>
+            ))}
+            <a
+              href={whatsappLink('Hola, me gustaría recibir información sobre sus equipos.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glow-btn ml-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-background hover:bg-primary-600"
+            >
+              WhatsApp
+            </a>
+          </nav>
 
-        <button
-          type="button"
-          onClick={() => setMenuOpen((open) => !open)}
-          className="grid h-10 w-10 place-items-center rounded-lg border border-line text-slate-300 md:hidden"
-          aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-          aria-expanded={menuOpen}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5">
-            {menuOpen ? (
-              <path d="m6 6 12 12M18 6 6 18" strokeLinecap="round" />
-            ) : (
-              <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
-            )}
-          </svg>
-        </button>
+          <ThemeToggle />
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="grid h-10 w-10 place-items-center rounded-lg border border-line text-body md:hidden"
+            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={menuOpen}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5">
+              {menuOpen ? (
+                <path d="m6 6 12 12M18 6 6 18" strokeLinecap="round" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
 
       {menuOpen && (

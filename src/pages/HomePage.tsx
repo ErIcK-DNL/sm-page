@@ -40,11 +40,11 @@ export default function HomePage() {
                 Equipos de seguridad y tecnología
               </span>
 
-              <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+              <h1 className="mt-6 text-4xl font-bold tracking-tight text-ink sm:text-5xl">
                 SM <span className="text-primary">Telecomunicaciones</span>
               </h1>
 
-              <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-slate-400 md:mx-0">
+              <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted md:mx-0">
                 Instalamos y damos mantenimiento a sistemas de seguridad para tu
                 hogar o negocio: cámaras CCTV, alarmas, control de acceso y
                 monitoreo remoto.
@@ -61,7 +61,7 @@ export default function HomePage() {
                   href={whatsappLink('Hola, me gustaría recibir una cotización.')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glow-btn rounded-lg border border-line bg-surface px-6 py-3 text-sm font-semibold text-white hover:border-primary hover:text-primary sm:text-base"
+                  className="glow-btn rounded-lg border border-line bg-surface px-6 py-3 text-sm font-semibold text-ink hover:border-primary hover:text-primary sm:text-base"
                 >
                   Cotizar por WhatsApp
                 </a>
@@ -99,16 +99,16 @@ export default function HomePage() {
           <div className="flex items-center gap-3">
             <span className="text-sm font-semibold text-primary">02</span>
             <span className="h-px w-10 bg-primary/50" />
-            <span className="text-sm font-medium uppercase tracking-widest text-slate-500">
+            <span className="text-sm font-medium uppercase tracking-widest text-faint">
               Servicios
             </span>
           </div>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
                 Todo tu sistema de seguridad
               </h2>
-              <p className="mt-3 max-w-2xl text-slate-400">
+              <p className="mt-3 max-w-2xl text-muted">
                 Diseño, instalación y mantenimiento de equipos de seguridad y
                 redes, con soporte posterior.
               </p>
@@ -145,8 +145,8 @@ export default function HomePage() {
 
               {/* Contenido */}
               <div className="px-5 pb-5 pt-4">
-                <h3 className="font-semibold text-white">{service.title}</h3>
-                <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-400">
+                <h3 className="font-semibold text-ink">{service.title}</h3>
+                <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">
                   {service.description}
                 </p>
               </div>
@@ -167,14 +167,14 @@ export default function HomePage() {
             <div className="flex items-center justify-center gap-3 md:justify-start">
               <span className="text-sm font-semibold text-primary">04</span>
               <span className="h-px w-10 bg-primary/50" />
-              <span className="text-sm font-medium uppercase tracking-widest text-slate-500">
+              <span className="text-sm font-medium uppercase tracking-widest text-faint">
                 Contacto
               </span>
             </div>
-            <h2 className="mt-4 text-2xl font-bold text-white">
+            <h2 className="mt-4 text-2xl font-bold text-ink">
               ¿Necesitas una cotización?
             </h2>
-            <p className="mt-2 text-slate-400">
+            <p className="mt-2 text-muted">
               Cuéntanos qué necesitas y te respondemos lo antes posible.
             </p>
           </div>

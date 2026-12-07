@@ -15,11 +15,11 @@ export default function Gallery() {
           <div className="flex items-center gap-3">
             <span className="text-sm font-semibold text-primary">01</span>
             <span className="h-px w-10 bg-primary/50" />
-            <span className="text-sm font-medium uppercase tracking-widest text-slate-500">
+            <span className="text-sm font-medium uppercase tracking-widest text-faint">
               Portafolio
             </span>
           </div>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             Trabajos recientes
           </h2>
         </div>

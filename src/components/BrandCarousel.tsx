@@ -22,7 +22,7 @@ export default function BrandCarousel() {
       aria-label="Marcas con las que trabajamos"
       className="border-y border-line bg-surface/50 py-8"
     >
-      <p className="mb-6 text-center text-xs font-medium uppercase tracking-widest text-slate-500">
+      <p className="mb-6 text-center text-xs font-medium uppercase tracking-widest text-faint">
         Marcas con las que trabajamos
       </p>
 

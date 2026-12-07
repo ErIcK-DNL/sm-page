@@ -11,14 +11,14 @@ export default function ServiciosPage() {
         <div className="flex items-center gap-3">
           <span className="text-sm font-semibold text-primary">01</span>
           <span className="h-px w-10 bg-primary/50" />
-          <span className="text-sm font-medium uppercase tracking-widest text-slate-500">
+          <span className="text-sm font-medium uppercase tracking-widest text-faint">
             Servicios
           </span>
         </div>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
           Soluciones completas en seguridad
         </h1>
-        <p className="mt-4 text-slate-400">
+        <p className="mt-4 text-muted">
           Diseñamos, instalamos y mantenemos sistemas de seguridad adaptados a
           las necesidades de tu hogar o negocio.
         </p>
@@ -47,10 +47,10 @@ export default function ServiciosPage() {
 
             {/* Contenido */}
             <div className="px-5 pb-6 pt-8">
-              <h2 className="text-lg font-semibold text-white">
+              <h2 className="text-lg font-semibold text-ink">
                 {service.title}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">
+              <p className="mt-2 text-sm leading-relaxed text-muted">
                 {service.description}
               </p>
 
@@ -58,7 +58,7 @@ export default function ServiciosPage() {
                 {service.features.map((feature) => (
                   <li
                     key={feature}
-                    className="flex items-start gap-2 text-sm text-slate-300"
+                    className="flex items-start gap-2 text-sm text-body"
                   >
                     <span
                       aria-hidden="true"
@@ -82,10 +82,10 @@ export default function ServiciosPage() {
           className="pointer-events-none absolute -top-16 left-1/2 h-40 w-96 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"
         />
         <div className="relative">
-          <h2 className="text-xl font-bold text-white">
+          <h2 className="text-xl font-bold text-ink">
             ¿No sabes qué necesitas?
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-slate-400">
+          <p className="mx-auto mt-2 max-w-md text-muted">
             Escríbenos y te asesoramos sin compromiso para encontrar la solución
             ideal.
           </p>
@@ -100,7 +100,7 @@ export default function ServiciosPage() {
               href={whatsappLink('Hola, necesito asesoría con un sistema de seguridad.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="glow-btn rounded-lg border border-line bg-background px-6 py-3 text-sm font-semibold text-white hover:border-primary hover:text-primary"
+              className="glow-btn rounded-lg border border-line bg-background px-6 py-3 text-sm font-semibold text-ink hover:border-primary hover:text-primary"
             >
               WhatsApp directo
             </a>

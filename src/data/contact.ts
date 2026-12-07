@@ -3,12 +3,12 @@
  */
 export const contact = {
   name: 'SM Telecomunicaciones',
-  phone: '+00 000 000 000',
+  phone: '+51 993 767 438',
   /** Solo números, sin "+" ni espacios (formato de wa.me) */
-  whatsapp: '000000000000',
+  whatsapp: '51993767438',
   email: 'contacto@smtelecomunicaciones.com',
-  address: 'Dirección del negocio',
-  hours: 'Lunes a Sábado: 8:00 - 18:00',
+  address: 'Juliaca - Puno Jr. San Martín N° 729',
+  hours: 'Lunes a Sábado: 9:00 - 18:00',
 } as const
 
 export function whatsappLink(message?: string): string {

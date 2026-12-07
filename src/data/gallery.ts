@@ -10,8 +10,6 @@ export type Project = {
   title: string
   category: string
   image: string
-  /** La foto grande ocupa 2 columnas y 2 filas en desktop. */
-  featured?: boolean
 }
 
 /**
@@ -25,7 +23,6 @@ export const projects: Project[] = [
     title: 'Proyecto Tobosuario',
     category: 'CCTV y redes',
     image: proyectoTorres,
-    featured: true,
   },
   {
     id: 'camaras-seguridad',

@@ -2,50 +2,62 @@ import { projects } from '../data/gallery'
 
 /**
  * Galería de proyectos en la página de inicio.
- * Rejilla con foto destacada (2x2) en desktop; todas con
- * título visible y zoom suave al pasar el cursor.
+ * Estilo minimalista: rejilla uniforme, foto desaturada que recupera
+ * color al pasar el cursor, número de orden y título revelado con
+ * degradado. En móvil el título siempre está visible (no hay hover).
  */
 export default function Gallery() {
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+    <section className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
       {/* Encabezado */}
-      <header className="mb-8 text-center">
-        <span className="text-sm font-medium uppercase tracking-wide text-primary">
-          Nuestros proyectos
+      <header className="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-3">
+            <span className="text-sm font-semibold text-primary">01</span>
+            <span className="h-px w-10 bg-primary/50" />
+            <span className="text-sm font-medium uppercase tracking-widest text-slate-500">
+              Portafolio
+            </span>
+          </div>
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Trabajos recientes
+          </h2>
+        </div>
+        <span
+          aria-hidden="true"
+          className="text-xs tracking-[0.35em] text-slate-600"
+        >
+          作品 · GALLERY
         </span>
-        <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          Trabajos recientes
-        </h2>
-        <p className="mx-auto mt-3 max-w-xl text-slate-400">
-          Una muestra de instalaciones y proyectos realizados. Contenido de prueba por ahora.
-        </p>
       </header>
 
-      {/* Rejilla */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:auto-rows-[230px] lg:grid-cols-3">
-        {projects.map((project) => (
+      {/* Rejilla uniforme */}
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+        {projects.map((project, index) => (
           <figure
             key={project.id}
-            className={[
-              'zone group relative overflow-hidden rounded-xl border border-line bg-surface',
-              project.featured
-                ? 'aspect-[16/10] sm:col-span-2 lg:aspect-auto lg:col-span-2 lg:row-span-2'
-                : 'aspect-[4/3] lg:aspect-auto',
-            ].join(' ')}
+            className="group relative overflow-hidden rounded-xl border border-transparent bg-surface transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl hover:shadow-black/40"
           >
-            <img
-              src={project.image}
-              alt={project.title}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-            />
+            <div className="aspect-[4/3] overflow-hidden">
+              <img
+                src={project.image}
+                alt={project.title}
+                loading="lazy"
+                className="h-full w-full object-cover saturate-[0.8] transition-all duration-500 ease-out group-hover:scale-105 group-hover:saturate-100"
+              />
+            </div>
 
-            {/* Información sobre la foto */}
-            <figcaption className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/25 to-transparent p-4 sm:p-5">
-              <span className="text-xs font-medium uppercase tracking-wide text-primary">
+            {/* Número de orden */}
+            <span className="absolute left-3 top-3 rounded-md bg-black/40 px-2 py-1 text-[11px] font-medium tracking-widest text-white/80 backdrop-blur-sm">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+
+            {/* Título: visible siempre en móvil, al hacer hover en desktop */}
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4 opacity-100 transition-all duration-500 md:translate-y-3 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
+              <span className="block text-[11px] font-medium uppercase tracking-widest text-primary">
                 {project.category}
               </span>
-              <span className="mt-1 text-base font-semibold text-white sm:text-lg">
+              <span className="mt-1 block text-sm font-semibold text-white sm:text-base">
                 {project.title}
               </span>
             </figcaption>

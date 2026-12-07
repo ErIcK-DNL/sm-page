@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { whatsappLink } from '../data/contact'
 import { services } from '../data/services'
 import { Icon } from '../components/Icon'
+import Gallery from '../components/Gallery'
 import logo from '../assets/logo-512.png'
 import heroVideo from '../assets/hero-video.mp4'
 
@@ -23,18 +24,18 @@ export default function HomePage() {
         />
 
         <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-20 sm:px-6 sm:pt-24">
-          <img
-            src={logo}
-            alt="Logo SM Telecomunicaciones"
-            className="mx-auto h-28 w-28 object-contain sm:h-32 sm:w-32"
-            width={144}
-            height={144}
-          />
-
-          <div className="mt-8 grid items-center gap-10 md:grid-cols-2 md:gap-12">
-            {/* Texto */}
+          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12">
+            {/* Texto + logo */}
             <div className="text-center md:text-left">
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-primary">
+              <img
+                src={logo}
+                alt="Logo SM Telecomunicaciones"
+                className="mx-auto h-24 w-24 object-contain sm:h-28 sm:w-28 md:mx-0"
+                width={112}
+                height={112}
+              />
+
+              <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-primary">
                 <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                 Equipos de seguridad y tecnología
               </span>
@@ -84,6 +85,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ===== Galería de proyectos ===== */}
+      <Gallery />
 
       {/* ===== Destacados ===== */}
       <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">

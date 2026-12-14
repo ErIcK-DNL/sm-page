@@ -48,16 +48,28 @@ src/
 ├── components/                # Componentes reutilizables
 │   ├── Header.tsx             # Navegación sticky con menú móvil y botón WhatsApp
 │   ├── Footer.tsx             # Info del negocio, navegación y contacto
+│   ├── ProductCard.tsx        # Tarjeta de producto (catálogo y relacionados)
+│   ├── PostCard.tsx           # Tarjeta de artículo del blog
 │   └── Icon.tsx               # Iconos SVG en línea (uso: <Icon name="camera" />)
 │
 ├── pages/                     # Una página por ruta
-│   ├── HomePage.tsx           # /            → Hero + destacados + llamada a la acción
-│   ├── ServiciosPage.tsx      # /servicios   → Catálogo de servicios
-│   └── ContactoPage.tsx       # /contacto    → Datos de contacto + formulario
+│   ├── HomePage.tsx           # /              → Hero + destacados + blog + CTA
+│   ├── ServiciosPage.tsx      # /servicios     → Catálogo de servicios
+│   ├── CatalogoPage.tsx       # /catalogo      → Grilla de equipos con filtros
+│   ├── ProductoPage.tsx       # /catalogo/:id  → Detalle de producto
+│   ├── BlogPage.tsx           # /blog          → Listado de artículos
+│   ├── BlogPostPage.tsx       # /blog/:slug    → Artículo completo
+│   └── ContactoPage.tsx       # /contacto      → Datos de contacto + formulario
 │
 ├── data/                      # Contenido separado de la interfaz
 │   ├── contact.ts             # Teléfono, correo, dirección, horario, enlace WhatsApp
-│   └── services.ts            # Lista de servicios (agregar o quitar fácilmente)
+│   ├── services.ts            # Lista de servicios (agregar o quitar fácilmente)
+│   ├── catalog.ts             # Productos, precios, stock y categorías
+│   ├── blog.ts                # Artículos del blog y categorías
+│   └── gallery.ts             # Proyectos de la galería
+│
+├── lib/
+│   └── format.ts              # Formato de precios (S/) y fechas en español
 │
 └── assets/                    # Imágenes usadas en los componentes (logo, etc.)
 ```
@@ -68,6 +80,10 @@ src/
 | --- | --- | --- |
 | `/` | `HomePage` | Portada con presentación del negocio |
 | `/servicios` | `ServiciosPage` | Catálogo de servicios |
+| `/catalogo` | `CatalogoPage` | Equipos con filtros por categoría |
+| `/catalogo/:id` | `ProductoPage` | Detalle con precio, stock, especificaciones y relacionados |
+| `/blog` | `BlogPage` | Noticias, proyectos y consejos |
+| `/blog/:slug` | `BlogPostPage` | Artículo completo y relacionados |
 | `/contacto` | `ContactoPage` | Formulario y datos de contacto |
 | cualquier otra | redirección a `/` | |
 
@@ -76,10 +92,19 @@ src/
 - **Datos de contacto**: editar `src/data/contact.ts` (teléfono, WhatsApp, correo, dirección,
   horario). Todo el sitio lee de este archivo.
 - **Servicios**: editar `src/data/services.ts` para agregar, quitar o renombrar servicios.
+- **Productos**: editar `src/data/catalog.ts`. Cada producto incluye `price`, `oldPrice`
+  (opcional), `stock`, `sku`, `warranty`, `longDescription` y `features`. El campo `stock`
+  en `0` marca el equipo como agotado y `stock <= 5` lo muestra con pocas unidades.
+- **Blog**: editar `src/data/blog.ts`. Cada artículo tiene `slug`, `title`, `excerpt`,
+  `category`, `date`, `image`, `readingTime` y `content` (un párrafo por elemento).
+  La portada muestra automáticamente los tres artículos más recientes.
 - **Colores / tema**: editar el bloque `@theme` en `src/index.css`
   (`--color-primary`, `--color-surface`, `--color-line`, etc.).
 - **Logo**: colocarlo en `src/assets/` e importarlo en `Header.tsx` y `Footer.tsx`
   (ver sección siguiente).
+
+> **Datos de prueba:** los precios, stock, noticias y proyectos del catálogo y del blog
+> son referenciales. Reemplazarlos por la información real antes de publicar.
 
 ## Logo
 

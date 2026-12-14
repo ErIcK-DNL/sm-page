@@ -42,7 +42,7 @@ export default function Header() {
         </Link>
 
         <div className="flex items-center gap-2">
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav className="hidden items-center gap-1 lg:flex">
             {navLinks.map((link) => (
               <NavLink key={link.to} to={link.to} className={linkClass}>
                 {link.label}
@@ -63,7 +63,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            className="grid h-10 w-10 place-items-center rounded-lg border border-line text-body md:hidden"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-line text-body lg:hidden"
             aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={menuOpen}
           >
@@ -79,7 +79,7 @@ export default function Header() {
       </div>
 
       {menuOpen && (
-        <nav className="flex flex-col gap-1 border-t border-line px-4 py-3 md:hidden">
+        <nav className="flex flex-col gap-1 border-t border-line px-4 py-3 lg:hidden">
           {navLinks.map((link) => (
             <NavLink key={link.to} to={link.to} className={linkClass} onClick={closeMenu}>
               {link.label}

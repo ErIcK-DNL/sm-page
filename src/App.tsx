@@ -3,6 +3,7 @@ import RootLayout from './layouts/RootLayout'
 import HomePage from './pages/HomePage'
 import ServiciosPage from './pages/ServiciosPage'
 import CatalogoPage from './pages/CatalogoPage'
+import ProductoPage from './pages/ProductoPage'
 import ContactoPage from './pages/ContactoPage'
 
 export default function App() {
@@ -13,6 +14,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/servicios" element={<ServiciosPage />} />
           <Route path="/catalogo" element={<CatalogoPage />} />
+          <Route path="/catalogo/:slug" element={<ProductoPage />} />
           <Route path="/contacto" element={<ContactoPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

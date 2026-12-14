@@ -8,6 +8,7 @@ const navLinks = [
   { to: '/', label: 'Inicio' },
   { to: '/servicios', label: 'Servicios' },
   { to: '/catalogo', label: 'Catálogo' },
+  { to: '/blog', label: 'Blog' },
   { to: '/contacto', label: 'Contacto' },
 ]
 

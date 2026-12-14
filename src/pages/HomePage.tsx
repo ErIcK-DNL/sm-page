@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
 import { whatsappLink } from '../data/contact'
 import { services } from '../data/services'
+import { posts } from '../data/blog'
 import { Icon } from '../components/Icon'
 import Gallery from '../components/Gallery'
 import Faq from '../components/Faq'
 import BrandCarousel from '../components/BrandCarousel'
+import PostCard from '../components/PostCard'
 import logo from '../assets/logo-512.png'
 import heroVideo from '../assets/hero-video.mp4'
 
@@ -151,6 +153,42 @@ export default function HomePage() {
                 </p>
               </div>
             </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* ===== Blog ===== */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <header className="mb-10">
+          <div className="flex items-center gap-3">
+            <span className="text-sm font-semibold text-primary">03</span>
+            <span className="h-px w-10 bg-primary/50" />
+            <span className="text-sm font-medium uppercase tracking-widest text-faint">
+              Blog
+            </span>
+          </div>
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                Novedades y proyectos
+              </h2>
+              <p className="mt-3 max-w-2xl text-muted">
+                Noticias de SM Telecomunicaciones, trabajos realizados y
+                consejos para cuidar tu sistema de seguridad.
+              </p>
+            </div>
+            <Link
+              to="/blog"
+              className="glow-link text-sm font-semibold text-primary"
+            >
+              Ver todo el blog →
+            </Link>
+          </div>
+        </header>
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.slice(0, 3).map((post) => (
+            <PostCard key={post.slug} post={post} />
           ))}
         </div>
       </section>
